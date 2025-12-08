@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>calculator</title>
+    <link rel="stylesheet" href="calc.css" />
+  </head>
+  <body>
+    <!-- 2.32 -->
+
+    <div class="calculator">
+      <h2>SC-01</h2>
+      <p>Auto power off</p>
+      <p class="calculation-area"></p>
+
+      <div>
+        <button
+          class="btn btn-clicked"
+          onclick="
+          subscribe();
+          "
+        >
+          off
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='.';
+        displatResult();"
+        >
+          .
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +=' + ';
+        displatResult(); "
+        >
+          +
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='-';
+        displatResult();"
+        >
+          -
+        </button>
+      </div>
+
+      <div>
+        <button
+          class="btns"
+          onclick="calculation +='1';
+        displatResult();"
+        >
+          1
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='2';
+        displatResult();"
+        >
+          2
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='3';
+        displatResult();"
+        >
+          3
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='/';
+        displatResult();"
+        >
+          ÷
+        </button>
+      </div>
+
+      <div>
+        <button
+          class="btns"
+          onclick="calculation +='4';
+        displatResult();"
+        >
+          4
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='5';
+        displatResult();"
+        >
+          5
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='6';
+        displatResult();"
+        >
+          6
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='*';
+        displatResult();"
+        >
+          x
+        </button>
+      </div>
+
+      <div>
+        <button
+          class="btns"
+          onclick="calculation +='7';
+        displatResult();"
+        >
+          7
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='8';
+        displatResult();"
+        >
+          8
+        </button>
+
+        <button
+          class="btns"
+          onclick="calculation +='9';
+        displatResult();"
+        >
+          9
+        </button>
+
+        <button
+          class="btns"
+          onclick=" calculation = eval(calculation);
+        displatResult();"
+        >
+          =
+        </button>
+      </div>
+
+      <div>
+        <button
+          class="btns"
+          onclick="calculation +='**';
+        displatResult();"
+        >
+          pow
+        </button>
+        <button
+          class="btns"
+          onclick="calculation +='0';
+        displatResult(); "
+        >
+          0
+        </button>
+        <button
+          class="btns"
+          onclick="
+        document.querySelector('.calculation-area').innerHTML = (calculation='')"
+        >
+          C
+        </button>
+      </div>
+    </div>
+
+    <script>
+      function displatResult() {
+        document.querySelector(".calculation-area").innerHTML = calculation;
+      }
+      let calculation = "";
+    </script>
+  </body>
+  <script src="calc.js"></script>
+</html>

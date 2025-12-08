@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cart quantity</title>
+    <style>
+      button {
+        padding: 5px 10px;
+        cursor: pointer;
+        border: none;
+        border: 2px solid lime;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>cart quantity</h2>
+
+    <button
+      onclick="
+    displayCartQuantity();"
+    >
+      Show quantity
+    </button>
+
+    <button
+      onclick="
+     let fullCart = (cartQuantity >= 10) ? `cart is already full.`: cartQuantity +=1;
+     document.querySelector('.js-cart-value').innerHTML = `${fullCart}`; 
+
+    displayCartQuantity();"
+      ,
+    >
+      add to cart
+    </button>
+
+    <button
+      onclick="
+    fullCart = (cartQuantity >= 9) ? `you can't add '2' it will exceed 10.` : cartQuantity +=2;
+    document.querySelector('.js-cart-value').innerHTML = `${fullCart}`; 
+
+    displayCartQuantity();"
+    >
+      +2
+    </button>
+
+    <button
+      onclick="
+    fullCart = (cartQuantity >= 8) ? `you cant't add '3' it will exceed 10.` : cartQuantity +=3;
+    document.querySelector('.js-cart-value').innerHTML = `${fullCart}`; 
+    displayCartQuantity();"
+    >
+      +3
+    </button>
+
+    <button
+      onclick="
+    let emptyCart =(cartQuantity === 0) ? `The cart is already empty` :cartQuantity = 0;
+    document.querySelector('.js-cart-value').innerHTML = `cart was reset!`; 
+    
+    displayCartQuantity();"
+    >
+      reset cart
+    </button>
+
+    <button
+      onclick="
+      emptyCart =(cartQuantity === 0) ? `Empty cart ` : cartQuantity--;
+      document.querySelector('.js-cart-value').innerHTML = `${emptyCart}`; 
+
+      displayCartQuantity();"
+    >
+      remove
+    </button>
+
+    <button
+      onclick="
+      emptyCart = (cartQuantity <= 1) ? `you can't remove 2 from the cart ` :cartQuantity -=2;
+      document.querySelector('.js-cart-value').innerHTML = `${emptyCart}`; 
+      displayCartQuantity();"
+    >
+      -2
+    </button>
+
+    <button
+      onclick="
+      emptyCart = (cartQuantity <= 2) ? `you can't remove 3 from the cart ` :cartQuantity -=3;
+      document.querySelector('.js-cart-value').innerHTML = `${emptyCart}`; 
+
+      displayCartQuantity();
+      "
+    >
+      -3
+    </button>
+
+    <p class="js-cart-quantity"></p>
+    <p class="js-cart-value"></p>
+  </body>
+  <script>
+    let cartQuantity = 0;
+
+    function displayCartQuantity() {
+      document.querySelector(
+        ".js-cart-quantity"
+      ).innerHTML = `cart Quantity: ${cartQuantity}`;
+    }
+  </script>
+</html>
